@@ -134,6 +134,12 @@ class employee implements FromView, WithDrawings, WithEvents
             if (isset($this->toggleField['isNip'])) {
                 $users->addSelect('users.employee_id_number', 'users.employee_registration_number');
             }
+            if (isset($this->toggleField['isNipOld'])) {
+                $users->addSelect('users.employee_registration_number');
+            }
+            if (isset($this->toggleField['isNipNew'])) {
+                $users->addSelect('users.employee_id_number');
+            }
             if (isset($this->toggleField['isBirthPlaceDate'])) {
                 $users->addSelect('users.place_of_birth', DB::raw("DATE_FORMAT(users.date_of_birth, '%d-%m-%Y') as date_of_birth"));
             }
@@ -744,6 +750,7 @@ class employee implements FromView, WithDrawings, WithEvents
             })->toArray();
             $results = array_merge($results, $chunkResults);
         }
+
         return view('exports.employee', [
             'userData' => collect($results),
             'toggleField' => $this->toggleField,

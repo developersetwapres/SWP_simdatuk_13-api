@@ -141,6 +141,12 @@
                 @if ($toggleField['isNip'])
                     <th class="section-header-color">NIP/NRP</th>
                 @endif
+                @if ($toggleField['isNipOld'])
+                    <th class="section-header-color">NIP/NRP Lama</th>
+                @endif
+                @if ($toggleField['isNipNew'])
+                    <th class="section-header-color">NIP/NRP Baru</th>
+                @endif
                 @if ($toggleField['isBirthPlaceDate'])
                     <th class="section-header-color">Tempat, Tanggal Lahir</th>
                 @endif
@@ -358,6 +364,18 @@
                     @endif
                     @if ($toggleField['isNip'])
                         <td>{!! $value['employee_id_number'] !!}/{!! $value['employee_registration_number'] !!}</td>
+                    @endif
+                    @if ($toggleField['isNip'])
+                        <td>{!! $value['employee_id_number'] !!}/{!! $value['employee_registration_number'] !!}</td>
+                    @endif
+                    @if ($toggleField['isNip'])
+                        <td>{!! $value['employee_id_number'] !!}/{!! $value['employee_registration_number'] !!}</td>
+                    @endif
+                    @if ($toggleField['isNipOld'])
+                        <td>{!! $value['employee_registration_number'] !!}</td>
+                    @endif
+                    @if ($toggleField['isNipNew'])
+                        <td>{!! $value['employee_id_number'] !!}</td>
                     @endif
                     @if ($toggleField['isBirthPlaceDate'])
                         <td>{{ $value['place_of_birth'] }}, {{ $value['date_of_birth'] }}</td>

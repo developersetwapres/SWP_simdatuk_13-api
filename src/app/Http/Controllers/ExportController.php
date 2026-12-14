@@ -968,6 +968,8 @@ class ExportController extends Controller
      **/
     public function employees(ExportEmployeesRequest $request)
     {
+        // Log::info('Employees Request:', $request->all());
+
         ini_set('memory_limit', '-1');
         set_time_limit(300);
 
@@ -1163,6 +1165,8 @@ class ExportController extends Controller
         $toggleFieldBio['isTitleSuffix'] = $request->isTitleSuffix == 1;
         $toggleFieldBio['isNameWithTitle'] = $request->isNameWithTitle == 1;
         $toggleFieldBio['isNip'] = $request->isNip == 1;
+        $toggleFieldBio['isNipNew'] = $request->isNipNew == 1;
+        $toggleFieldBio['isNipOld'] = $request->isNipOld == 1;
         $toggleFieldBio['isBirthPlaceDate'] = $request->isBirthPlaceDate == 1;
         $toggleFieldBio['isAge'] = $request->isAge == 1;
         $toggleFieldBio['isReligion'] = $request->isReligion == 1;
@@ -1256,6 +1260,12 @@ class ExportController extends Controller
                 }
                 if ($toggleFieldBio['isNip']) {
                     $usersData->addSelect('users.employee_id_number', 'users.employee_registration_number');
+                }
+                if ($toggleFieldBio['isNipOld']) {
+                    $usersData->addSelect('users.employee_registration_number');
+                }
+                if ($toggleFieldBio['isNipNew']) {
+                    $usersData->addSelect('users.employee_id_number');
                 }
                 if ($toggleFieldBio['isBirthPlaceDate']) {
                     $usersData->addSelect('users.place_of_birth', DB::raw("DATE_FORMAT(users.date_of_birth, '%d-%m-%Y') as date_of_birth"));
@@ -2184,6 +2194,12 @@ class ExportController extends Controller
         }
         if ($this->request->isNip == 1) {
             $usersPreview->addSelect('users.employee_id_number', 'users.employee_registration_number');
+        }
+        if ($this->request->isNipNew == 1) {
+            $usersPreview->addSelect('users.employee_id_number');
+        }
+        if ($this->request->isNipOld == 1) {
+            $usersPreview->addSelect('users.employee_registration_number');
         }
         if ($this->request->isBirthPlaceDate == 1) {
             $usersPreview->addSelect('users.place_of_birth', DB::raw("DATE_FORMAT(users.date_of_birth, '%d-%m-%Y') as date_of_birth"));
