@@ -44,6 +44,8 @@ class DiagramController extends Controller
     {
         $positions = $this->getPositions(null, 2, true, false, true, false);
 
+
+
         foreach ($positions as $position) {
             $position->users = [];
             if ($position->entity == 1) {
@@ -60,9 +62,6 @@ class DiagramController extends Controller
         // $this->getPositions($positionId, 2, true, false, true, false);
         // die;
         $positions = $this->getPositions($positionId, 1, false, false, true, false);
-
-
-
 
         if ($positions) {
             $positions->users = [];
@@ -322,7 +321,8 @@ class DiagramController extends Controller
             ->leftJoin('positions', 'positions.id', '=', 'users.position_id')
             ->leftJoin('echelons', 'echelons.id', '=', 'users.echelon_id')
             ->leftJoin('grades', 'grades.id', '=', 'users.grade_id')
-            ->where('users.position_id', $positionId)
+            // ->where('users.position_id', $positionId) //Normal jika tidak hard code
+            ->where('users.id_number', '0123164561654209') // tentukan manual NIP yg mau dijadikan SES
             ->orderBy('users.type', 'ASC')
             ->orderBy('users.employment_type_id', 'DESC')
             ->orderBy('users.grade_id', 'ASC')
