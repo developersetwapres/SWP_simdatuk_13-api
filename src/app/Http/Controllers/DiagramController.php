@@ -44,12 +44,10 @@ class DiagramController extends Controller
     {
         $positions = $this->getPositions(null, 2, true, false, true, false);
 
-
-
         foreach ($positions as $position) {
             $position->users = [];
             if ($position->entity == 1) {
-                $position->users = $this->getUsers($position->id);
+                $position->users = $this->getUsersSesHardCode($position->id);
                 $position->filled = sizeof($position->users);
             }
         }
@@ -321,8 +319,52 @@ class DiagramController extends Controller
             ->leftJoin('positions', 'positions.id', '=', 'users.position_id')
             ->leftJoin('echelons', 'echelons.id', '=', 'users.echelon_id')
             ->leftJoin('grades', 'grades.id', '=', 'users.grade_id')
-            // ->where('users.position_id', $positionId) //Normal jika tidak hard code
-            ->where('users.id_number', '0123164561654209') // tentukan manual NIP yg mau dijadikan SES
+            ->where('users.position_id', $positionId)
+            ->orderBy('users.type', 'ASC')
+            ->orderBy('users.employment_type_id', 'DESC')
+            ->orderBy('users.grade_id', 'ASC')
+            ->orderBy('users.position_effective_date', 'ASC')
+            ->orderBy('users.name', 'ASC')
+            ->orderBy('users.grade_effective_date', 'ASC');
+
+        if (isset($echelonId)) {
+            $users->where('users.echelon_id', '=', $echelonId);
+        }
+
+        $users = $users->get();
+
+        foreach ($users as $user) {
+            $user->photo_profile = $this->getDocument($user->photo_profile, true);
+        }
+
+        return $users;
+    }
+
+    // tentukan manual NIP yg mau dijadikan SES
+    private function getUsersSesHardCode($positionId, $echelonId = null)
+    {
+        $users = DB::table('users')
+            ->select(
+                'users.id',
+                'users.name',
+                'users.title_prefix',
+                'users.title_suffix',
+                DB::raw("DATE_FORMAT(users.position_effective_date, '%d-%m-%Y') as position_effective_date"),
+                'users.employee_id_number',
+                'users.employee_registration_number',
+                'users.type',
+                'users.photo_profile',
+                'positions.name as position_name',
+                'echelons.name as echelon_name',
+                DB::raw("DATE_FORMAT(users.echelon_effective_date, '%d-%m-%Y') as echelon_effective_date"),
+                'grades.name as grade_name',
+                DB::raw("DATE_FORMAT(users.grade_effective_date, '%d-%m-%Y') as grade_effective_date"),
+                'grades.code as grade_code',
+            )
+            ->leftJoin('positions', 'positions.id', '=', 'users.position_id')
+            ->leftJoin('echelons', 'echelons.id', '=', 'users.echelon_id')
+            ->leftJoin('grades', 'grades.id', '=', 'users.grade_id')
+            ->where('users.id_number', '0123164561654209') // NIP SES
             ->orderBy('users.type', 'ASC')
             ->orderBy('users.employment_type_id', 'DESC')
             ->orderBy('users.grade_id', 'ASC')
