@@ -364,7 +364,7 @@ class DiagramController extends Controller
             ->leftJoin('positions', 'positions.id', '=', 'users.position_id')
             ->leftJoin('echelons', 'echelons.id', '=', 'users.echelon_id')
             ->leftJoin('grades', 'grades.id', '=', 'users.grade_id')
-            ->where('users.id_number', '0123164561654209') // NIP SES
+            ->where('users.id_number', '3174082105650002') // NIK SES
             ->orderBy('users.type', 'ASC')
             ->orderBy('users.employment_type_id', 'DESC')
             ->orderBy('users.grade_id', 'ASC')
