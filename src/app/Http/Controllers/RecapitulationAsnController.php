@@ -167,6 +167,7 @@ class RecapitulationAsnController extends Controller
                 ],
             ],
         ];
+
         return $this->response(200, 'success', $data);
     }
 
