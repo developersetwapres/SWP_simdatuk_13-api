@@ -280,7 +280,11 @@ class RecapitulationRepository
             array_push($data, ['id' => $position->id, 'name' => $position->name, 'total' => $total]);
         }
 
-        array_unshift($data, ['id' => 2, 'name' => 'Sekretaris Wakil Presiden', 'total' => 1]);
+        array_unshift($data, [
+            'id' => 2,
+            'name' => 'Sekretaris Wakil Presiden',
+            'total' => 0
+        ]);
 
         $totalSum = array_reduce($data, function ($carry, $item) {
             return $carry + $item['total'];
